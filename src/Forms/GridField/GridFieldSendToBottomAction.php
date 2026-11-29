@@ -141,7 +141,7 @@ class GridFieldSendToBottomAction implements GridField_ColumnProvider, GridField
     {
         if ('sendrecordtobottom' === $actionName) {
             $item = $gridField->getList()->byID($arguments['RecordID']);
-            if (! $item) {
+            if (! $item || ! $item->canEdit()) {
                 return;
             }
 
@@ -169,11 +169,10 @@ class GridFieldSendToBottomAction implements GridField_ColumnProvider, GridField
             }
 
             if (false === $tableClass) {
-                user_error('Sort column ' . $this->sortColumn . ' could not be found in ' . $gridField->getModelClass() . "'s ancestry", E_USER_ERROR);
-                exit;
+                throw new \RuntimeException('Sort column ' . $this->sortColumn . ' could not be found in ' . $gridField->getModelClass() . "'s ancestry");
             }
 
-            $baseDataClass = ClassInfo::baseDataClass($className);
+            $baseDataClass = DataObject::getSchema()->baseDataClass($className);
 
             $this->sendToBottomOfList($tableClass, $sortColumn, $recordID, $versionedStage, $baseDataClass);
         }
@@ -206,11 +205,11 @@ class GridFieldSendToBottomAction implements GridField_ColumnProvider, GridField
         DB::query('
             UPDATE "' . $table . '"
             SET "' . $sortColumn . '" = ' . $newSortValue . '
-            WHERE "ID" = ' . $recordID);
+            WHERE "ID" = ' . (int) $recordID);
         //LastEdited
         DB::query('
             UPDATE "' . $baseDataTable . '"
             SET "LastEdited" = \'' . date('Y-m-d H:i:s') . "'" . '
-            WHERE "ID" = ' . $recordID);
+            WHERE "ID" = ' . (int) $recordID);
     }
 }
