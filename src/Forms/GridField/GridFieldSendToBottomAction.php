@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\GridFieldSendToBottomAction\Forms\GridField;
 
+use RuntimeException;
 use SilverStripe\Core\ClassInfo;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Core\Extensible;
@@ -16,18 +17,12 @@ class GridFieldSendToBottomAction implements GridField_ColumnProvider, GridField
 {
     use Extensible;
 
-    protected $sortColumn;
-
-    protected $update_versioned_stage;
-
     /**
      * @param string $sortColumn         Column that should be used to update the sort information
-     * @param string $updateVersionStage Name of the versioned stage to update this disabled by default unless this is set
+     * @param string $update_versioned_stage Name of the versioned stage to update this disabled by default unless this is set
      */
-    public function __construct($sortColumn, $updateVersionStage = null)
+    public function __construct(protected $sortColumn, protected $update_versioned_stage = null)
     {
-        $this->sortColumn = $sortColumn;
-        $this->update_versioned_stage = $updateVersionStage;
     }
 
     /**
@@ -169,7 +164,7 @@ class GridFieldSendToBottomAction implements GridField_ColumnProvider, GridField
             }
 
             if (false === $tableClass) {
-                throw new \RuntimeException('Sort column ' . $this->sortColumn . ' could not be found in ' . $gridField->getModelClass() . "'s ancestry");
+                throw new RuntimeException('Sort column ' . $this->sortColumn . ' could not be found in ' . $gridField->getModelClass() . "'s ancestry");
             }
 
             $baseDataClass = DataObject::getSchema()->baseDataClass($className);
