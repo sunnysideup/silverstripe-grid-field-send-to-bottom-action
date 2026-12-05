@@ -8,13 +8,9 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/grid-field-send-to-bottom-action/d/monthly)](https://packagist.org/packages/sunnysideup/grid-field-send-to-bottom-action)
 
 
-## Documentation
+## TL;DR
 
-
-
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/grid-field-send-to-bottom-action/classes.xhtml)
+ - To be completed
 
 
 ## Requirements
